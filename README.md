@@ -60,8 +60,20 @@ so a keystroke already in flight can't dismiss the break you just earned.
 
 Per-reminder intervals and on/off toggles, chime on/off, autostart, the quip
 category picker and the work-hours window — all persisted to disk. The settings
-window also shows today's done-vs-snoozed counts and how long your screen was
-locked, plus quick actions to break now, pause, or resume.
+window also shows today's done-vs-snoozed counts, how many times your screen
+locked and for how long.
+
+Quick actions sit in a segmented control at the top of the window:
+
+| Action | What it does |
+| --- | --- |
+| ☕ **Break now** | You're stepping away — resets every timer |
+| ⏸ **Pause 1h** | Holds all reminders for an hour; the button then reads `⏸ Until 10:30` |
+| ▶ **Resume** | Lifts an active pause early |
+
+Whichever action doesn't apply is greyed out, so the row always shows exactly
+one live escape hatch. Labels stay on one line and clip rather than wrap, and
+each segment carries a tooltip with the full wording.
 
 ## Fact of the break
 
