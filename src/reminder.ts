@@ -177,7 +177,7 @@ async function fetchOnThisDay(): Promise<string> {
   const data: { selected: { year: number; text: string }[] } = await res.json();
   const pick = data.selected[Math.floor(Math.random() * data.selected.length)];
   if (!pick) throw new Error("onthisday empty");
-  return `On this day in ${pick.year}: ${clip(pick.text, 200)}`;
+  return `On this day in ${pick.year}: ${clip(pick.text, QUIP_MAX)}`;
 }
 
 // Wiktionary's word-of-the-day feed. Entries embed HTML whose stable
@@ -202,6 +202,10 @@ async function fetchWordOfTheDay(): Promise<string> {
   return `Word of the day: ${word} — ${firstSense(def)}`;
 }
 
+// Ceiling for live-feed text. The popup's quip line is 40rem wide at 0.95rem,
+// about 90 characters a line, and four lines sit comfortably above the fold.
+const QUIP_MAX = 340;
+
 // Trim to a whole word so the popup never shows a clipped fragment.
 function clip(text: string, max: number): string {
   const t = text.trim();
@@ -211,8 +215,9 @@ function clip(text: string, max: number): string {
 }
 
 // Wiktionary descriptions stack every sense of the word into one blob, often
-// hundreds of characters. Keep the first sense and end on a whole word so the
-// popup never shows a clipped fragment.
+// hundreds of characters. Keep the first sense whole — a single definition runs
+// to ~250 characters and the popup has room for it, so clipping mid-clause
+// ("the winner being the ...") was losing the half that makes it make sense.
 function firstSense(def: string): string {
   // Numbered senses ("1. ... 2. ...") or a leading part-of-speech gloss.
   let text = def.replace(/^\s*\d+[.)]\s*/, "").split(/\s+\d+[.)]\s+/)[0]!;
@@ -220,7 +225,8 @@ function firstSense(def: string): string {
   const stop = text.search(/[.;](\s|$)/);
   if (stop > 40) text = text.slice(0, stop + 1);
   text = text.trim().replace(/;$/, ".");
-  return clip(text, 150);
+  // A sentence that ends on its own full stop is already complete — leave it.
+  return text.endsWith(".") && text.length <= QUIP_MAX ? text : clip(text, QUIP_MAX);
 }
 
 // Live categories are fetched at popup time, so they can't sit in
