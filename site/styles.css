@@ -799,3 +799,142 @@ kbd {
   font-size: 0.95rem;
   color: var(--muted);
 }
+
+/* ---------- Install ---------- */
+
+.install {
+  background: radial-gradient(ellipse at 20% 0%, var(--bg-glow) 0%, var(--bg) 60%);
+}
+
+.install-main {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  margin-top: 2.4rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-color: rgba(76, 154, 255, 0.25);
+}
+
+.steps {
+  margin-top: 1rem;
+  padding-left: 1.3rem;
+  color: var(--muted);
+}
+
+.steps li + li {
+  margin-top: 0.6rem;
+}
+
+.steps li::marker {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.steps b {
+  color: var(--text);
+}
+
+.install-cta {
+  text-align: center;
+}
+
+.btn-lg {
+  width: 100%;
+  max-width: 20rem;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+}
+
+.install-other {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  margin-top: 1rem;
+  padding: 1.5rem clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.other-head h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+
+.other-head p {
+  margin-top: 0.4rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.other-head b {
+  color: var(--text);
+}
+
+.other-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.other-links .btn-sm {
+  margin-top: 0;
+}
+
+.all-releases {
+  margin-top: 1.4rem;
+  font-size: 0.92rem;
+}
+
+.all-releases a {
+  color: var(--muted);
+}
+
+@media (max-width: 52rem) {
+  .install-main,
+  .install-other {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  padding-block: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+  font-size: 0.9rem;
+}
+
+.footer-links a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--text);
+}
+
+.footer-note {
+  font-size: 0.85rem;
+  color: var(--faint);
+}

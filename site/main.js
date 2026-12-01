@@ -32,3 +32,47 @@
 
   showFact();
 })();
+
+// Download buttons fall back to the Releases page. Release files carry the
+// version in their name, so look up the exact files of the latest release
+// and point each button straight at its installer.
+(async () => {
+  const PATTERNS = {
+    windows: /_x64-setup\.exe$/,
+    "mac-arm": /_aarch64\.dmg$/,
+    "mac-intel": /_x64\.dmg$/,
+    appimage: /\.AppImage$/,
+    deb: /\.deb$/,
+  };
+
+  try {
+    const res = await fetch("https://api.github.com/repos/Ashik234/Pause-ture/releases/latest", {
+      headers: { Accept: "application/vnd.github+json" },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return;
+    const { assets = [] } = await res.json();
+
+    document.querySelectorAll("[data-download]").forEach((link) => {
+      const pattern = PATTERNS[link.dataset.download];
+      const asset = assets.find((a) => pattern?.test(a.name));
+      if (asset) link.href = asset.browser_download_url;
+    });
+
+    const setup = assets.find((a) => PATTERNS.windows.test(a.name));
+    const version = setup?.name.match(/_(\d+\.\d+\.\d+)_/)?.[1];
+    if (version) {
+      document.querySelectorAll("[data-version]").forEach((el) => {
+        el.textContent = `v${version} · Free & open source`;
+      });
+    }
+    if (setup) {
+      const mb = (setup.size / 1024 / 1024).toFixed(1);
+      document.querySelectorAll("[data-filename]").forEach((el) => {
+        el.textContent = `${setup.name} · ${mb} MB`;
+      });
+    }
+  } catch {
+    // Offline or rate-limited — the Releases page links still work.
+  }
+})();

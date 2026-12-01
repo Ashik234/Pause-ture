@@ -232,7 +232,71 @@
           </ul>
         </div>
       </section>
+
+      <!-- Install -->
+      <section class="section install" id="install">
+        <div class="wrap">
+          <p class="eyebrow">Install</p>
+          <h2 class="section-title">Your next break is 20 minutes away.</h2>
+
+          <div class="install-main card">
+            <div>
+              <h3>Windows 10 &amp; 11</h3>
+              <ol class="steps">
+                <li>Download the installer and run it.</li>
+                <li>
+                  Windows SmartScreen will warn you, because the app isn't code-signed yet. Click
+                  <b>More info → Run anyway</b>. The full source is on GitHub if you'd like to check it first.
+                </li>
+                <li>Pause-ture moves into your system tray. That's it. It updates itself when new versions ship.</li>
+              </ol>
+            </div>
+            <div class="install-cta">
+              <a class="btn btn-primary btn-lg" data-download="windows" href="https://github.com/Ashik234/Pause-ture/releases/latest">
+                Download for Windows
+              </a>
+              <p class="fineprint" data-filename>64-bit installer · ~4 MB</p>
+            </div>
+          </div>
+
+          <div class="install-other">
+            <div class="other-head">
+              <h3>macOS &amp; Linux <span class="tag">Beta</span></h3>
+              <p>
+                Reminders, countdowns, facts, idle and work hours all work. The lock, meeting and typing
+                guards are Windows-only for now. On macOS the build is unsigned, so right-click the app
+                and choose <b>Open</b> the first time.
+              </p>
+            </div>
+            <div class="other-links">
+              <a class="btn btn-ghost btn-sm" data-download="mac-arm" href="https://github.com/Ashik234/Pause-ture/releases/latest">macOS · Apple Silicon</a>
+              <a class="btn btn-ghost btn-sm" data-download="mac-intel" href="https://github.com/Ashik234/Pause-ture/releases/latest">macOS · Intel</a>
+              <a class="btn btn-ghost btn-sm" data-download="appimage" href="https://github.com/Ashik234/Pause-ture/releases/latest">Linux · AppImage</a>
+              <a class="btn btn-ghost btn-sm" data-download="deb" href="https://github.com/Ashik234/Pause-ture/releases/latest">Linux · .deb</a>
+            </div>
+          </div>
+
+          <p class="all-releases">
+            <a href="https://github.com/Ashik234/Pause-ture/releases/latest">All downloads &amp; release notes →</a>
+          </p>
+        </div>
+      </section>
     </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="#top">
+          <img src="icon.png" alt="" width="24" height="24" />
+          Pause-ture
+        </a>
+        <nav class="footer-links" aria-label="Project links">
+          <a href="https://github.com/Ashik234/Pause-ture" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Ashik234/Pause-ture/releases" target="_blank" rel="noopener">Releases</a>
+          <a href="https://github.com/Ashik234/Pause-ture/issues/new" target="_blank" rel="noopener">Report an issue</a>
+        </nav>
+        <p class="footer-note">Free &amp; open source · Built with Tauri</p>
+      </div>
+    </footer>
 
     <!-- Demo popup: mirrors reminder.html -->
     <div class="popup" id="demo-popup" role="dialog" aria-modal="true" aria-label="Break reminder demo" tabindex="-1" hidden>
