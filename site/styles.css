@@ -1,0 +1,319 @@
+/* Night veil: the break popup's own palette (see reminder.html). */
+:root {
+  --bg: #090a0f;
+  --bg-raised: #0d1118;
+  --bg-glow: #16202c;
+  --text: #e9eef4;
+  --muted: #a7b4c2;
+  --faint: #6f7d8c;
+  --accent: #4c9aff;
+  --accent-hover: #66aaff;
+  --accent-dim: rgba(76, 154, 255, 0.16);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --radius: 18px;
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.wrap {
+  width: min(72rem, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+/* ---------- Nav ---------- */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(9, 10, 15, 0.78);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 3.75rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+
+.brand img {
+  border-radius: 7px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.6rem;
+  font-size: 0.92rem;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover {
+  color: var(--text);
+}
+
+@media (max-width: 40rem) {
+  .nav-links a:not(:last-child) {
+    display: none;
+  }
+}
+
+/* ---------- Shared bits ---------- */
+
+.eyebrow {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.6rem;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+}
+
+.btn:active {
+  transform: scale(0.985);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #071018;
+  border: none;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-ghost {
+  background: none;
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+}
+
+.btn-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.tile {
+  display: inline-grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  font-size: 3.4rem;
+  background: var(--accent-dim);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  background: radial-gradient(ellipse at 78% 20%, var(--bg-glow) 0%, var(--bg) 62%);
+  padding-block: clamp(3.5rem, 9vw, 7rem);
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.hero h1 {
+  margin-top: 0.8rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6.2vw, 4.4rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.lede {
+  margin-top: 1.3rem;
+  max-width: 34rem;
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.fineprint {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--faint);
+}
+
+.fineprint a {
+  color: var(--muted);
+}
+
+/* Static preview of the popup: a tiny "screen" that starts the demo. */
+.preview {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+  text-align: center;
+  cursor: pointer;
+}
+
+.preview-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(2rem, 5vw, 3rem) 1.5rem;
+  background: radial-gradient(ellipse at center, rgba(15, 20, 27, 0.9) 0%, rgba(9, 10, 15, 0.96) 100%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 6px rgba(255, 255, 255, 0.02);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.preview:hover .preview-screen {
+  border-color: rgba(76, 154, 255, 0.4);
+  transform: translateY(-3px);
+}
+
+.preview .tile {
+  width: 76px;
+  height: 76px;
+  font-size: 2.4rem;
+  border-radius: 22px;
+}
+
+.preview-title {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.preview-msg {
+  margin-top: 0.3rem;
+  max-width: 18rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.preview-btn {
+  margin-top: 1.6rem;
+  min-width: 9rem;
+  padding: 0.6rem 2rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 999px;
+}
+
+.preview-snooze {
+  margin-top: 0.9rem;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.preview-hint {
+  display: block;
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+  color: var(--faint);
+}
+
+@media (max-width: 52rem) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

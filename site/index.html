@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pause-ture: break reminders you actually take</title>
+    <meta
+      name="description"
+      content="A fullscreen break reminder for Windows, locked behind a short countdown so you can't click past it. Rest your eyes, fix your posture, drink water, take a walk."
+    />
+    <meta property="og:title" content="Pause-ture: breaks you actually take" />
+    <meta
+      property="og:description"
+      content="A fullscreen break reminder for Windows, locked behind a short countdown so you can't click past it."
+    />
+    <meta property="og:image" content="icon.png" />
+    <meta name="theme-color" content="#090a0f" />
+    <link rel="icon" type="image/png" href="icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#top">
+          <img src="icon.png" alt="" width="28" height="28" />
+          Pause-ture
+        </a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#reminders">Reminders</a>
+          <a href="#guards">Guards</a>
+          <a href="#install">Install</a>
+          <a href="https://github.com/Ashik234/Pause-ture" target="_blank" rel="noopener">GitHub ↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="wrap hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">Break reminders for Windows</p>
+            <h1>Breaks you<br />actually take.</h1>
+            <p class="lede">
+              Pause-ture covers your screen when it's time to rest your eyes, fix your posture,
+              drink water or take a walk. Eye and posture breaks lock behind a short countdown,
+              so you can't reflex-click past them.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" data-download="windows" href="https://github.com/Ashik234/Pause-ture/releases/latest">
+                Download for Windows
+              </a>
+              <button class="btn btn-ghost" type="button" data-demo="eyes">Try a break ▶</button>
+            </div>
+            <p class="fineprint">
+              <span data-version>Free &amp; open source</span> · ~4 MB ·
+              <a href="#install">Also on macOS &amp; Linux (beta)</a>
+            </p>
+          </div>
+
+          <button class="preview" type="button" data-demo="eyes" aria-label="Start the look-away demo break">
+            <span class="preview-screen">
+              <span class="tile">👀</span>
+              <span class="preview-title">Look away</span>
+              <span class="preview-msg">Focus on something 20 feet away for 20 seconds.</span>
+              <span class="preview-btn">20s</span>
+              <span class="preview-snooze">Snooze 5 min</span>
+            </span>
+            <span class="preview-hint">Click to try it ▶</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
