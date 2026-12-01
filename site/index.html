@@ -110,6 +110,128 @@
           </p>
         </div>
       </section>
+
+      <!-- Reminders -->
+      <section class="section" id="reminders">
+        <div class="wrap">
+          <p class="eyebrow">Four reminders</p>
+          <h2 class="section-title">The small things your body keeps asking for.</h2>
+          <p class="section-lede">
+            Each one runs on its own timer. Change any interval or switch a reminder off. Reminders
+            due within 5 minutes of each other merge into one popup, so you're interrupted once,
+            not twice.
+          </p>
+          <div class="grid grid-4">
+            <article class="card">
+              <span class="tile tile-sm">👀</span>
+              <h3>Look away</h3>
+              <p class="card-meta">Every 20 min · 20 s countdown</p>
+              <p>The 20-20-20 rule: look at something 20 feet away for 20 seconds so your eyes can refocus.</p>
+            </article>
+            <article class="card">
+              <span class="tile tile-sm">🪑</span>
+              <h3>Posture check</h3>
+              <p class="card-meta">Every 30 min · 10 s countdown</p>
+              <p>Shoulders back, screen at eye level. Ten seconds is enough to reset how you're sitting.</p>
+            </article>
+            <article class="card">
+              <span class="tile tile-sm">💧</span>
+              <h3>Drink water</h3>
+              <p class="card-meta">Every 45 min · Done right away</p>
+              <p>A few sips. Even mild dehydration measurably drops your concentration.</p>
+            </article>
+            <article class="card">
+              <span class="tile tile-sm">🚶</span>
+              <h3>Take a walk</h3>
+              <p class="card-meta">Every 60 min · Done right away</p>
+              <p>Stand up and move for a couple of minutes. Your back and your next idea will thank you.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Guards -->
+      <section class="section section-raised" id="guards">
+        <div class="wrap">
+          <p class="eyebrow">Guards</p>
+          <h2 class="section-title">It stays quiet when interrupting would be wrong.</h2>
+          <p class="section-lede">
+            A break reminder that fires in the middle of a call gets uninstalled. Pause-ture checks
+            what you're doing first.
+          </p>
+          <div class="grid grid-guards">
+            <article class="card">
+              <h3><span class="guard-icon">💤</span> Idle</h3>
+              <p>Away from the keyboard for 5+ minutes? You were already resting, so the timers start over.</p>
+            </article>
+            <article class="card">
+              <h3><span class="guard-icon">🔒</span> Lock <span class="tag">Windows</span></h3>
+              <p>Timers freeze while your PC is locked, and the locked time counts as rest.</p>
+            </article>
+            <article class="card">
+              <h3><span class="guard-icon">🎥</span> Meeting <span class="tag">Windows</span></h3>
+              <p>Calls and presentations hold reminders back until you're done.</p>
+            </article>
+            <article class="card">
+              <h3><span class="guard-icon">⌨️</span> Typing <span class="tag">Windows</span></h3>
+              <p>Mid-sentence? The popup waits for a pause in your typing, for 5 minutes at most.</p>
+            </article>
+            <article class="card">
+              <h3><span class="guard-icon">🕘</span> Work hours</h3>
+              <p>Optional. Pick a daily window and which weekdays count, and it stays silent outside them. Overnight shifts work too.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fact of the break -->
+      <section class="section" id="facts">
+        <div class="wrap facts-inner">
+          <div>
+            <p class="eyebrow">Fact of the break</p>
+            <h2 class="section-title">Every break ends with something worth knowing.</h2>
+            <p class="section-lede">
+              About 460 hand-written facts across nine categories ship inside the app and work
+              offline. Two more categories pull today's entry live from Wikipedia and Wiktionary.
+              Turn on only the ones you like.
+            </p>
+            <ul class="chips" aria-label="Fact categories">
+              <li>🎭 Jokes</li>
+              <li>🩺 Health &amp; body</li>
+              <li>🚀 Science &amp; space</li>
+              <li>💻 Tech &amp; programming</li>
+              <li>🐾 Animals &amp; nature</li>
+              <li>🏛️ History</li>
+              <li>🧠 Mind &amp; psychology</li>
+              <li>🌊 Oceans</li>
+              <li>🔢 Mathematics</li>
+              <li class="chip-live">📅 On this day <span>live</span></li>
+              <li class="chip-live">📖 Word of the day <span>live</span></li>
+            </ul>
+          </div>
+          <figure class="fact-card">
+            <p class="fact-label">Today's sample</p>
+            <blockquote id="fact-text">🧠 Short breaks during learning improve retention — your brain replays new skills at rest.</blockquote>
+            <button class="btn btn-ghost btn-sm" type="button" id="fact-next">Another one ↻</button>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Control -->
+      <section class="section section-raised" id="control">
+        <div class="wrap">
+          <p class="eyebrow">You're in control</p>
+          <h2 class="section-title">Strict about breaks, never about you.</h2>
+          <ul class="control-list">
+            <li><b>Snooze 5 min</b><span>For calls and deadlines. Works even during the countdown.</span></li>
+            <li><b>Pause 1 hour</b><span>One click from the tray or settings for deep-work blocks.</span></li>
+            <li><b>Break now</b><span>Stepping away anyway? Reset every timer at once.</span></li>
+            <li><b>Your intervals</b><span>Set each reminder's timing, or switch it off.</span></li>
+            <li><b>Daily stats</b><span>Breaks done vs. snoozed, and how long your screen was locked.</span></li>
+            <li><b>Light footprint</b><span>~4 MB installer, lives in the tray, starts with Windows (you can turn that off).</span></li>
+          </ul>
+        </div>
+      </section>
     </main>
 
     <!-- Demo popup: mirrors reminder.html -->
@@ -124,5 +246,6 @@
     <div class="toast" id="demo-toast" role="status" hidden></div>
 
     <script src="demo.js" defer></script>
+    <script src="main.js" defer></script>
   </body>
 </html>
