@@ -9,6 +9,10 @@
   Rest your eyes, fix your posture, drink water, take a walk.
 </p>
 
+<p align="center">
+  <a href="https://ashik234.github.io/Pause-ture/"><b>Website & live demo →</b></a>
+</p>
+
 ---
 
 ## What it does
@@ -119,6 +123,7 @@ Dev builds use compressed timings so everything is observable in minutes: 1/2/3/
 ### Architecture
 
 ```
+site/                 landing page + live popup demo (static, deployed to GitHub Pages)
 src/                  frontend
   reminder.ts         fullscreen popup: countdown gate, done/snooze, fact
   settings.ts         settings form, stats, quick actions
