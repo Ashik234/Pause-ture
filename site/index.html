@@ -71,6 +71,58 @@
           </button>
         </div>
       </section>
+
+      <!-- Live demo -->
+      <section class="section section-raised" id="demo">
+        <div class="wrap">
+          <p class="eyebrow">Live demo</p>
+          <h2 class="section-title">Feel the gate.</h2>
+          <p class="section-lede">
+            Pick a break. It covers this whole page, just like the app covers your screen. Eye and
+            posture breaks lock the Done button until the countdown ends, then fade out by
+            themselves.
+          </p>
+          <div class="demo-picker">
+            <button class="demo-choice" type="button" data-demo="eyes">
+              <span class="demo-emoji">👀</span>
+              <span><b>Look away</b><small>20 s countdown</small></span>
+            </button>
+            <button class="demo-choice" type="button" data-demo="posture">
+              <span class="demo-emoji">🪑</span>
+              <span><b>Posture check</b><small>10 s countdown</small></span>
+            </button>
+            <button class="demo-choice" type="button" data-demo="water">
+              <span class="demo-emoji">💧</span>
+              <span><b>Drink water</b><small>Done right away</small></span>
+            </button>
+            <button class="demo-choice" type="button" data-demo="walk">
+              <span class="demo-emoji">🚶</span>
+              <span><b>Take a walk</b><small>Done right away</small></span>
+            </button>
+            <button class="demo-choice" type="button" data-demo="eyes,water">
+              <span class="demo-emoji">🔀</span>
+              <span><b>Two at once</b><small>Due together, so they merge into one popup</small></span>
+            </button>
+          </div>
+          <p class="demo-keys">
+            <kbd>Enter</kbd> / <kbd>Space</kbd> Done, once the countdown ends ·
+            <kbd>Esc</kbd> Snooze, works mid-countdown too
+          </p>
+        </div>
+      </section>
     </main>
+
+    <!-- Demo popup: mirrors reminder.html -->
+    <div class="popup" id="demo-popup" role="dialog" aria-modal="true" aria-label="Break reminder demo" tabindex="-1" hidden>
+      <div class="popup-card">
+        <div class="popup-items"></div>
+        <button class="popup-done" type="button" title="Enter or Space">Done ✓</button>
+        <button class="popup-snooze" type="button" title="Esc">Snooze 5 min</button>
+        <p class="popup-quip"></p>
+      </div>
+    </div>
+    <div class="toast" id="demo-toast" role="status" hidden></div>
+
+    <script src="demo.js" defer></script>
   </body>
 </html>
